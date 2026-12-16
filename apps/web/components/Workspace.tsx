@@ -32,6 +32,7 @@ import {
   X,
 } from 'lucide-react';
 import { getSnapshot, request } from '@/lib/api';
+import { DEFAULT_TENANT, LABOR_RATE_INR, tenants } from '@/lib/tenants';
 import type { Snapshot, Asset, Order, Part } from '@/lib/types';
 type Tab = 'overview' | 'assets' | 'orders' | 'pm' | 'inventory' | 'vendors' | 'analytics' | 'history';
 const tabs: { id: Tab; name: string; icon: ElementType }[] = [
@@ -45,7 +46,7 @@ const tabs: { id: Tab; name: string; icon: ElementType }[] = [
   { id: 'history', name: 'Maintenance history', icon: History },
 ];
 const money = (v: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
 const badge = (s: string) => (
   <span className={`status-badge status-${s.toLowerCase().replace(/\s|_/g, '')}`}>
     <i />
@@ -53,7 +54,7 @@ const badge = (s: string) => (
   </span>
 );
 export default function Workspace() {
-  const [tenant, setTenant] = useState('americas');
+  const [tenant, setTenant] = useState<string>(DEFAULT_TENANT);
   const [tab, setTab] = useState<Tab>('overview');
   const [data, setData] = useState<Snapshot | null>(null);
   const [loading, setLoading] = useState(true);
@@ -209,7 +210,7 @@ export default function Workspace() {
             <div>
               <small>ACTIVE DEMO SITE</small>
               <strong>
-                {tenant === 'americas' ? 'Americas' : tenant === 'emea' ? 'EMEA' : 'APAC'} / Machine shop
+                {tenants.find((t) => t.id === tenant)?.name}
               </strong>
             </div>
             <ChevronDown size={15} />
@@ -293,12 +294,12 @@ export default function Workspace() {
                         day: '2-digit',
                         month: 'short',
                         year: 'numeric',
-                        timeZone: 'UTC',
+                        timeZone: 'Asia/Kolkata',
                       })
                     : '—'}
                 </div>
                 <h1>
-                  {tab === 'overview' ? 'Good morning, operator.' : tabs.find((t) => t.id === tab)?.name}
+                  {tab === 'overview' ? 'Namaste, plant team' : tabs.find((t) => t.id === tab)?.name}
                   <span className="work-h1-dot">.</span>
                 </h1>
                 <p>
@@ -321,13 +322,15 @@ export default function Workspace() {
               </div>
               <div className="heading-tools">
                 <select
-                  aria-label="Select sample region"
+                  aria-label="Select demo machine shop"
                   value={tenant}
                   onChange={(e) => setTenant(e.target.value)}
                 >
-                  <option value="americas">Americas · demo</option>
-                  <option value="emea">EMEA · demo</option>
-                  <option value="apac">APAC · demo</option>
+                  {tenants.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} · demo
+                    </option>
+                  ))}
                 </select>
                 <button
                   className="button work-button"
@@ -839,7 +842,7 @@ export default function Workspace() {
                               <th>Event</th>
                               <th>Asset</th>
                               <th>Linked order</th>
-                              <th>Date (UTC)</th>
+                              <th>Date (IST)</th>
                               <th>Downtime</th>
                               <th>Recorded cost</th>
                             </tr>
@@ -859,7 +862,7 @@ export default function Workspace() {
                                   </td>
                                   <td>{h.assetId}</td>
                                   <td>{h.orderId}</td>
-                                  <td>{new Date(h.at).toLocaleDateString('en-GB', { timeZone: 'UTC' })}</td>
+                                  <td>{new Date(h.at).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata' })}</td>
                                   <td>{h.downtimeMinutes} min</td>
                                   <td>{money(h.cost)}</td>
                                 </tr>
@@ -1028,7 +1031,7 @@ export default function Workspace() {
                         action: 'assign',
                         assignee,
                         laborMinutes: 0,
-                        laborRatePerHour: 65,
+                        laborRatePerHour: LABOR_RATE_INR,
                         partsCost: 0,
                         safetyReviewed: false,
                       })
@@ -1046,7 +1049,7 @@ export default function Workspace() {
                     mutation(`/api/orders/${selected.id}`, {
                       action: 'start',
                       laborMinutes: 0,
-                      laborRatePerHour: 65,
+                      laborRatePerHour: LABOR_RATE_INR,
                       partsCost: 0,
                       safetyReviewed: false,
                     })
@@ -1089,7 +1092,7 @@ export default function Workspace() {
                       mutation(`/api/orders/${selected.id}`, {
                         action: 'complete',
                         laborMinutes: Number(minutes),
-                        laborRatePerHour: 65,
+                        laborRatePerHour: LABOR_RATE_INR,
                         partsCost: 0,
                         note: notes,
                         safetyReviewed: review,

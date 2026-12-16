@@ -345,7 +345,7 @@
   display: block;
   margin-top: 4px;
   font-size: 17px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
 }
 .floating-widget strong span {
   color: #83a06e;
@@ -459,7 +459,7 @@
 .problem-visual strong {
   font-size: clamp(28px, 3vw, 43px);
   letter-spacing: -0.06em;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   line-height: 1.08;
 }
 .pulse-line svg {
@@ -604,7 +604,7 @@
   color: #516c57;
 }
 .mock-sidebar b {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   color: #344d3c;
   font-size: 20px;
 }
@@ -812,7 +812,7 @@
   );
   color: #fff;
   filter: contrast(1.12);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   font-size: 29px;
   letter-spacing: -0.05em;
   transition: background 0.1s;
@@ -1333,4 +1333,24 @@
   .label-3 {
     left: 20px;
   }
+}
+@media (min-width: 741px) {
+  .effect-card.fill-row {
+    grid-column: span 2;
+  }
+}
+.particle-canvas {
+  display: block;
+  color: var(--olive);
+  touch-action: none;
+}
+.particle-canvas.portrait {
+  width: 150px;
+  height: 160px;
+}
+.particle-canvas.dither {
+  width: 210px;
+  height: 160px;
+  flex-shrink: 0;
+  color: var(--green);
 }

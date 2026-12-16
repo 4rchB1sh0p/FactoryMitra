@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { addressLines, site } from '@/lib/site';
+
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -8,17 +10,24 @@ export default function SiteFooter() {
             Factory<span>Mitra</span>
             <span className="footer-sun"> ✳</span>
           </div>
-          <p>A trusted companion for factory owners.</p>
-          <p className="muted">Independent prototype. Not affiliated with or endorsed by Cummins.</p>
+          <p>{site.tagline}</p>
+          <address className="muted footer-address">
+            {addressLines().map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
         </div>
         <div className="footer-links">
           <Link href="/features">Platform</Link>
+          <Link href="/features#pricing">Pricing</Link>
           <Link href="/docs">Manual</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/contact">Contact</Link>
         </div>
-        <div className="footer-bottom">© 2026 FactoryMitra · Demonstration data only</div>
+        <div className="footer-bottom">
+          © 2026 FactoryMitra · Made in Pune for MSME machine shops · Demo workspace uses simulated data
+        </div>
       </div>
     </footer>
   );

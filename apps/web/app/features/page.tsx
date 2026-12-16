@@ -6,7 +6,8 @@ import {
   CalendarCheck,
   ClipboardList,
   Factory,
-  Globe2,
+  Check,
+  Smartphone,
   PackageSearch,
   ShieldCheck,
   Truck,
@@ -14,10 +15,39 @@ import {
 } from 'lucide-react';
 import './features.css';
 export const metadata: Metadata = {
-  title: 'Platform features',
+  title: 'Features & pricing',
   description:
-    'Explore FactoryMitra asset monitoring, work orders, preventive plans, inventory, vendors, simulated analytics and mobile-first maintenance workflows.',
+    'FactoryMitra features for Pune MSME machine shops: asset register, preventive maintenance, work orders, spare parts, vendors, MTBF/MTTR reports. Plans from ₹2,499/month.',
+  alternates: { canonical: '/features' },
 };
+// Indicative launch prices. See docs/decisions/007-pune-msme-market.md.
+const plans = [
+  {
+    name: 'Starter',
+    for: 'Job shops with up to 15 machines',
+    price: '₹2,499',
+    unit: '/ month',
+    points: ['15 assets, 3 users', 'Work orders & PM schedules', 'Spare-part stock alerts', 'Mobile web access'],
+    cta: 'Start free pilot',
+  },
+  {
+    name: 'Growth',
+    for: 'Tier-2 / Tier-3 suppliers, up to 60 machines',
+    price: '₹5,999',
+    unit: '/ month',
+    points: ['60 assets, 12 users', 'Everything in Starter', 'Vendors & reorder lists', 'MTBF / MTTR & cost reports'],
+    cta: 'Start free pilot',
+    featured: true,
+  },
+  {
+    name: 'Plant',
+    for: 'Multi-unit MSMEs and larger plants',
+    price: 'Custom',
+    unit: '',
+    points: ['Unlimited assets & users', 'Several MIDC units', 'Sensor (IoT) data import', 'Priority on-site support'],
+    cta: 'Talk to us',
+  },
+];
 const features = [
   {
     icon: Factory,
@@ -76,8 +106,9 @@ export default function Features() {
           <span style={{ color: 'var(--orange)' }}>.</span>
         </h1>
         <p>
-          Connected maintenance work for precision manufacturing. Start with the fundamentals. Keep the
-          decisions visible. Move from a reactive process to a planned one.
+          Built for the owner who runs a VMC line in Bhosari, the maintenance in-charge in Chakan and the
+          technician on the night shift. Start with the fundamentals. Move from breakdown repair to planned
+          maintenance.
         </p>
         <Link href="/app" className="button primary">
           Explore the workspace <ArrowUpRight size={17} />
@@ -105,12 +136,11 @@ export default function Features() {
       </section>
       <section className="container feature-world">
         <div>
-          <Globe2 size={32} />
-          <h2>Designed for many sites. Grounded in one plant.</h2>
+          <Smartphone size={32} />
+          <h2>Made for the phone in the technician&apos;s pocket.</h2>
           <p>
-            The demo uses separate in-memory sample regions. A commercial multi-tenant product still requires
-            authenticated access, persistent storage, audit records, disaster recovery and plant-specific
-            integration.
+            Technicians open their work orders, check spare-part stock and record the repair from the shop floor.
+            The supervisor sees the update at once. No separate app install is necessary.
           </p>
         </div>
         <div>
@@ -118,15 +148,44 @@ export default function Features() {
           <h2>Human safety stays with qualified teams.</h2>
           <p>
             FactoryMitra does not authorize maintenance, issue lockout permits or control production machines.
-            The safety checkbox is not evidence that a site procedure was completed.
+            A work order cannot close until the technician records the safety review, but your site LOTO
+            procedure still applies.
           </p>
         </div>
+      </section>
+      <section className="container pricing" id="pricing" aria-labelledby="pricing-title">
+        <div className="eyebrow">PRICING / BILLED IN INR, EXCLUDING GST</div>
+        <h2 id="pricing-title">Priced for MSMEs. Cancel any month.</h2>
+        <div className="pricing-grid">
+          {plans.map((p) => (
+            <article key={p.name} className={p.featured ? 'plan featured' : 'plan'}>
+              {p.featured && <span className="plan-badge">MOST CHOSEN</span>}
+              <h3>{p.name}</h3>
+              <p className="plan-for">{p.for}</p>
+              <p className="plan-price">
+                <strong>{p.price}</strong>
+                {p.unit && <span>{p.unit}</span>}
+              </p>
+              <ul>
+                {p.points.map((x) => (
+                  <li key={x}>
+                    <Check size={15} /> {x}
+                  </li>
+                ))}
+              </ul>
+              <Link className={p.featured ? 'button primary' : 'button ghost'} href="/contact">
+                {p.cta} <ArrowUpRight size={16} />
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="plan-note">Every plan starts with a free 30-day pilot and on-site asset setup within Pune district.</p>
       </section>
       <section className="feature-bottom">
         <div className="container">
           <Wrench size={35} />
           <h2>See how a smarter workday feels.</h2>
-          <p>Open the simulated console. No account or machine connection is required.</p>
+          <p>Open the demo workspace with three simulated MIDC machine shops. No account is required.</p>
           <Link className="button light" href="/app">
             Launch the demo <ArrowUpRight size={16} />
           </Link>

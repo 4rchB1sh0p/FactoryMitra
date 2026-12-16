@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -55,6 +56,13 @@ const capabilities = [
     text: 'Clear status transitions, explicit limits and a record of completed work.',
   },
 ];
+export const metadata: Metadata = {
+  title: { absolute: 'FactoryMitra | Maintenance software (CMMS) for MSME machine shops in Pune' },
+  description:
+    'Cut unplanned downtime in your MIDC Pune machine shop. FactoryMitra plans preventive maintenance, tracks work orders, spares and vendors, and reports MTBF/MTTR. Free 30-day pilot.',
+  alternates: { canonical: '/' },
+};
+
 export default function Home() {
   return (
     <>
@@ -62,7 +70,7 @@ export default function Home() {
         <div className="hero-text container">
           <div className="hero-copy">
             <span className="pill">
-              <i /> PURPOSE-BUILT FOR THE FACTORY FLOOR <ArrowUpRight size={13} />
+              <i /> CMMS FOR MIDC PUNE MACHINE SHOPS <ArrowUpRight size={13} />
             </span>
             <h1>
               Maintenance,
@@ -73,26 +81,27 @@ export default function Home() {
             </h1>
             <p className="hero-tagline">A trusted companion for factory owners.</p>
             <p className="hero-description">
-              From the first warning to the final work order, keep machines running and teams in sync. One
-              considered workspace for modern machine shops.
+              Replace the breakdown register and the Excel PM sheet. Plan preventive maintenance, assign work
+              orders, keep spares in stock and see MTBF and MTTR — on the office PC and the technician&apos;s
+              phone.
             </p>
             <div className="hero-ctas">
-              <Link href="/app" className="button primary venom-cta">
-                Explore the live demo <ArrowUpRight size={18} />
+              <Link href="/contact" className="button primary venom-cta">
+                Book a free 30-day pilot <ArrowUpRight size={18} />
               </Link>
-              <Link href="/features" className="button link-cta">
-                How it works <ArrowRight size={17} />
+              <Link href="/app" className="button link-cta">
+                Try the live demo <ArrowRight size={17} />
               </Link>
             </div>
             <div className="hero-proof">
               <span>
-                <CheckCircle2 size={15} /> No account needed
+                <CheckCircle2 size={15} /> From ₹2,499 per month
               </span>
               <span>
-                <CheckCircle2 size={15} /> Mock plant data
+                <CheckCircle2 size={15} /> Works on any phone
               </span>
               <span>
-                <CheckCircle2 size={15} /> Globally ready design
+                <CheckCircle2 size={15} /> On-site setup in Pune
               </span>
             </div>
           </div>
@@ -101,22 +110,22 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-bottom container">
-          <span>DESIGNED FOR THE WORK THAT CAN'T WAIT</span>
+          <span>DESIGNED FOR THE WORK THAT CAN&apos;T WAIT</span>
           <span className="hero-scroll">SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
       <section className="trust-strip">
         <div className="container trust-inner">
-          <span>FROM MACHINE SHOP TO MULTI-PLANT</span>
-          <strong>ASSETS</strong>
+          <span>BUILT FOR PUNE&apos;S INDUSTRIAL BELT</span>
+          <strong>BHOSARI</strong>
           <i>✳</i>
-          <strong>WORK ORDERS</strong>
+          <strong>PIMPRI-CHINCHWAD</strong>
           <i>✳</i>
-          <strong>PM SCHEDULES</strong>
+          <strong>CHAKAN</strong>
           <i>✳</i>
-          <strong>SPARE PARTS</strong>
+          <strong>TALEGAON</strong>
           <i>✳</i>
-          <strong>RELIABILITY</strong>
+          <strong>RANJANGAON</strong>
         </div>
       </section>
       <section className="intro-section container">
@@ -175,8 +184,8 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              Six connected capabilities. One calmer way to run maintenance across your machines and your
-              sites.
+              Six connected capabilities. One calmer way to run maintenance for a 10-machine job shop or a
+              60-machine Tier-2 supplier.
             </p>
           </div>
           <div className="capabilities-grid">

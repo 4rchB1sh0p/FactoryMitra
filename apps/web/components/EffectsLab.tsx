@@ -1,11 +1,13 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
+import ParticleCanvas from './ParticleCanvas';
 import { ArrowUpRight, Check, MoveUpRight, RotateCcw } from 'lucide-react';
 const assets = ['CNC · PRECISION', 'ROBOT · MOTION', 'PUMP · FLOW', 'DRIVE · POWER'];
 export default function EffectsLab() {
   const [active, setActive] = useState(0),
     [exploded, setExploded] = useState(false),
+    [dither, setDither] = useState(false),
     [cursor, setCursor] = useState({ x: 0, y: 0 }),
     [fx, setFx] = useState(false),
     [line, setLine] = useState(0);
@@ -109,7 +111,7 @@ export default function EffectsLab() {
           <span className="effect-index">05 / PARTICLE PORTRAIT</span>
           <h3>People behind uptime.</h3>
           <div className="particle-demo">
-            <div className="particle-face" aria-label="Abstract dotted technician portrait" role="img" />
+            <ParticleCanvas mode="portrait" label="Particle portrait of a technician in a safety helmet. Particles scatter from the pointer." />
             <span>
               TECHNICIAN
               <br />
@@ -141,7 +143,7 @@ export default function EffectsLab() {
             aria-live="off"
           >{`> FACTORYMITRA / TELEMETRY\n> ${ascii[line]}\n> T=${(42 + line * 0.8).toFixed(1)}C  VIB=${(2.1 + line * 0.3).toFixed(1)}mm/s\n> _`}</pre>
         </article>
-        <article className="effect-card">
+        <article className="effect-card fill-row">
           <span className="effect-index">08 / 3D PARALLAX</span>
           <h3>Perspective matters.</h3>
           <div
@@ -170,14 +172,14 @@ export default function EffectsLab() {
           <span className="effect-index">09 / DITHER EXPLOSION</span>
           <h3>Clear the noise.</h3>
           <div className="dither-demo">
-            <div className={exploded ? 'dither-swarm active' : 'dither-swarm'} />
+            <ParticleCanvas mode="dither" exploded={dither} label="Dithered gear made of pixels that explode outward and reassemble." />
             <div className="dither-copy">
               From scattered signals
               <br />
               <strong>to one clear picture.</strong>
             </div>
-            <button onClick={() => setExploded(!exploded)} className="button ghost">
-              <RotateCcw size={15} /> {exploded ? 'Reset pattern' : 'Disperse particles'}
+            <button onClick={() => setDither(!dither)} className="button ghost">
+              <RotateCcw size={15} /> {dither ? 'Reassemble gear' : 'Explode pixels'}
             </button>
           </div>
         </article>

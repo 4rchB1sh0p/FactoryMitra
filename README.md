@@ -2,205 +2,202 @@
 
 **A trusted companion for factory owners.**
 
-A working **manufacturing CMMS demonstration** for machine shops: Next.js web UI, separate C#/.NET 8 maintenance core library, ASP.NET Core API, synthetic plant data, operational simulations, Unix-ready Docker Compose, automated domain tests, controlled-English-style HTML instructions, and a documented SaaS roadmap.
+FactoryMitra is a maintenance management (CMMS) SaaS for MSME machine shops in the MIDC industrial areas of Pune: Bhosari, Pimpri-Chinchwad, Chakan, Talegaon and Ranjangaon. It replaces the breakdown register and the Excel PM sheet with one workspace for assets, preventive maintenance, work orders, spare parts, vendors and MTBF/MTTR reports, on the office PC and the technician's phone.
 
-> **Important:** This is an independent research prototype for evaluating a CMMS concept with global industrial machine shops. It is **not** Cummins software, an endorsed Cummins solution, a certified maintenance system, or a production-ready multi-tenant SaaS. All people, plants, vendors, metrics, machine signals and contacts in the app are simulated. Do not connect it to machinery or use it to authorize maintenance.
+- **Web:** Next.js 15 (App Router, TypeScript), earthy day/night theme, ten interaction effects
+- **Backend:** separate .NET 8 core class library (`FactoryMitra.Core`) hosted by an ASP.NET Core minimal API
+- **Tests:** two xUnit test projects, Node unit tests, a Playwright smoke test and a scripted shift simulation
+- **Deploy:** Docker Compose on any Unix server
+- **Docs:** user manual in ASD-STE100 Simplified Technical English (`/manual.html`), research notes and eight decision records
 
-## Visual overview
+> The public demo workspace uses simulated machines, people, suppliers and sensor values. It does not connect to machines.
 
-The following are **illustrative UI previews** generated from the design specification. They are **not captured screenshots of a running Next.js server**. A real-browser screenshot automation script is included for deployment verification.
+## Screenshots
 
-### Marketing homepage
+All screenshots are captured from the running Docker stack by `apps/web/scripts/screenshots.mjs`.
 
-![Illustrative FactoryMitra homepage UI with industrial green CNC machine illustration, hero CTA and navigation](docs/images/homepage-preview.png)
+| Day | Night |
+|---|---|
+| ![FactoryMitra homepage in day mode: headline “Maintenance, without the guesswork”, Book a free 30-day pilot button and a before/after CNC machine illustration](docs/images/home-day.jpg) | ![FactoryMitra homepage in night mode with dark green background and the MIDC area strip: Bhosari, Pimpri-Chinchwad, Chakan, Talegaon, Ranjangaon](docs/images/home-night.jpg) |
 
-### Machine-shop workspace
+**Demo workspace** — the MIDC Bhosari demo shop with running assets, open work orders, PM due, downtime cost in rupees and alerts.
 
-![Illustrative FactoryMitra maintenance workspace showing assets, work orders, PM due count and maintenance notifications](docs/images/workspace-preview.png)
+![Workspace overview for MIDC Bhosari showing 3 of 6 machines running, 4 open work orders, 2 PM tasks due, ₹82,000 estimated downtime cost, machine status list and Needs attention alerts](docs/images/workspace-overview.jpg)
 
-### Mobile layout
+| Work order close-out | Reliability analytics |
+|---|---|
+| ![Manage WO-108 dialog with labour minutes, maintenance notes and the safety review checkbox that is required before Complete & record](docs/images/work-order-complete.jpg) | ![Analytics page with MTBF, MTTR, recorded repair cost and estimated downtime cost in rupees, plus asset vibration profile](docs/images/workspace-analytics.jpg) |
 
-![Illustrative mobile FactoryMitra landing page with CNC machines and persistent workspace CTA](docs/images/mobile-preview.png)
+| Night-mode workspace | Pricing (INR) |
+|---|---|
+| ![Workspace overview in night mode](docs/images/workspace-night.jpg) | ![Three pricing plans: Starter ₹2,499 per month, Growth ₹5,999 per month, Plant custom](docs/images/pricing.jpg) |
 
-To capture **actual runtime screenshots** after you deploy the app, install Playwright and Chromium locally, then run the supplied screenshot script. It saves `homepage-desktop.png`, `workspace-desktop.png` and `homepage-mobile.png` in `docs/images/`.
+**Interaction lab** — the ten requested effects.
 
-## Run on a Unix server
+![Grid of ten interaction effects: exploded bearing view, liquid distortion field, venom button, spiral gallery, particle portrait of a technician, image accordion, ASCII telemetry, 3D parallax KPI card, dithered gear explosion, before and after comparison](docs/images/interaction-lab.jpg)
 
-Requirements: Docker Engine and Docker Compose v2, with access to Docker Hub/Microsoft Container Registry and the npm registry. Use a recent Docker version, at least 2 GiB RAM for build, and a free local port 3000.
+| Mobile home | Mobile workspace | Form errors | 404 |
+|---|---|---|---|
+| ![Mobile homepage at 390 px with hero CTA and sticky bottom CTA](docs/images/mobile-home.jpg) | ![Mobile workspace with horizontal section tabs and KPI cards](docs/images/mobile-workspace.jpg) | ![Contact form with red-outlined fields and a message under each invalid field](docs/images/contact-errors.jpg) | ![Custom 404 page with machine alarm panel showing fault E-404](docs/images/not-found.jpg) |
+
+## Deploy on a Unix server
+
+Requirements: Docker Engine with Compose v2, 2 GB RAM for the build, and access to Docker Hub, Microsoft Container Registry, npm and NuGet.
 
 ```bash
-cp .env.example .env
-# Edit NEXT_PUBLIC_SITE_URL in .env to match your public HTTPS origin for actual external exposure.
+git clone https://github.com/4rchB1sh0p/FactoryMitra.git
+```
+
+```bash
+cd FactoryMitra && cp .env.example .env
+```
+
+Edit `.env`: set `NEXT_PUBLIC_SITE_URL` to your public HTTPS address and the `NEXT_PUBLIC_CONTACT_*` fields to your business address, email and phone. Then build and start:
+
+```bash
 docker compose up --build -d
-curl -fsS http://localhost:3000/backend/health
-# Visit http://localhost:3000
 ```
 
-Compose builds two images and runs the ASP.NET Core API on a private service network. Port 3000 serves the Next.js app. A same-origin proxy maps `/backend/*` to the API. Only the web port is published. `NEXT_PUBLIC_SITE_URL` is passed as a web build argument and affects SEO URLs. Rebuild the web image after changing it.
+```bash
+docker compose ps
+```
+
+Both services show `healthy` after about 30 seconds. Open `http://<server>:3000`. Put a TLS reverse proxy (Caddy or Nginx) in front of port 3000 for public use.
+
+Day-to-day operations:
 
 ```bash
-# Follow logs and reset the demo to its seed state
-docker compose logs -f --tail=80
+docker compose logs -f --tail=100
+```
+
+```bash
+docker compose exec web cat /data/enquiries.jsonl
+```
+
+```bash
 docker compose restart api
-# Stop
-docker compose down
 ```
 
-**Do not expose this demo as a production service with customer data.** For public trial hosting, put it behind a TLS-terminating reverse proxy, protect access, configure appropriate logs/security headers, and publish real privacy, commercial and contact information. Server restarts erase all changes; the app does not have a database.
-
-## Run locally without Docker
-
-Requirements: .NET SDK 8, Node 22 or later, npm.
+The last command resets the demo data. Enquiries from the contact form stay on the `web-data` volume. To read page-view totals, set `ANALYTICS_TOKEN` in `.env`, then:
 
 ```bash
-# Terminal 1: API listening on port 8080
+curl -H "Authorization: Bearer $ANALYTICS_TOKEN" http://localhost:3000/api/analytics
+```
+
+## Run without Docker
+
+Requirements: .NET 8 SDK, Node 22+.
+
+```bash
 dotnet run --project backend/FactoryMitra.Api --urls http://localhost:8080
-
 ```
 
-In another terminal, start the web process:
+In a second terminal:
 
 ```bash
-cd apps/web
-npm install
-API_INTERNAL_URL=http://localhost:8080 npm run dev
+cd apps/web && npm ci && API_INTERNAL_URL=http://localhost:8080 npm run dev
 ```
 
-Visit `http://localhost:3000`. To verify both projects on a machine with all tools, run `scripts/verify.sh` from the repository root.
+Open `http://localhost:3000`.
 
-## Try a textual simulation
-
-Start the containers. Then run:
+## Tests
 
 ```bash
-scripts/simulation.sh http://localhost:3000
+scripts/verify.sh
 ```
 
-The script reads the mocked KPIs, advances the synthetic plant clock by 15 minutes, then prints equipment run hours and vibration samples. No PLC/SCADA, MES, OPC UA, MQTT or IoT sensor connection is made.
+This runs `dotnet test` (31 xUnit tests), `npm test` (10 Node tests), the TypeScript check and a production build. The .NET tests can also run inside Docker:
 
-## Main features and demo behavior
+```bash
+docker build -f Dockerfile.api --target test .
+```
 
-| Area | Available now | Not implemented in the demo |
+UI smoke test and screenshots, against a running stack:
+
+```bash
+cd apps/web && npm install --no-save playwright && npx playwright install chromium && node scripts/screenshots.mjs
+```
+
+## Textual simulation
+
+```bash
+scripts/simulation.sh http://localhost:3000 chakan
+```
+
+The script plays one shift in a demo shop through the API: condition samples every 15 minutes, a coolant leak on CNC-102, a corrective work order, a spare part issued from stores, a refused close without the safety review, the completed repair, and the updated MTBF, MTTR and spend in rupees.
+
+## What the product does
+
+| Area | In the demo | Next for paying customers |
 |---|---|---|
-| Assets | 6 sample assets per demo region; state, run hours, condition values, history | Live sensor ingestion and machine hierarchy editor |
-| Work orders | Create, assign, start, complete; priorities, technician, notes | Approvals, role authorization, attachments, offline sync |
-| Preventive maintenance | Meter-based due status, PM completion meter update | Multiple calendars, advanced planning constraints |
-| Inventory | 4 parts, min/max alerts, issue parts to active work orders, reorder suggestions | Purchase orders, reservations, warehouse counts |
-| Vendors | Contact placeholders, sample lead time, on-time percent | SLA calculation from actual transactions |
-| Analytics | MTBF, MTTR, labor/parts, cost estimates, sample condition view | Real-time analytics, AI predictions and certified reliability metrics |
-| Cross-site | Synthetic Americas, EMEA and APAC selection | Authenticated tenants, data residency and RBAC |
-| Mobile | Responsive browser workspace | Dedicated offline-native mobile app, barcode scanning |
-| SEO and web | Page titles, descriptions, OG PNG, favicon, robots, sitemap, custom 404, form states, policy pages, cookie preferences | Real contact/sales backend, commercial legal entity, genuine stored analytics |
-| Design effects | Exploded view, before/after, liquid field, morphing button, spiral gallery, particle illustration, accordion, ASCII ticker, parallax, dither effect | Heavy 3D/WebGL library |
+| Assets | 6 machines per shop: state, run hours, vibration, temperature, history | Machine list CSV import, QR labels, manuals and photos |
+| Preventive maintenance | Run-hour rule, due alerts, PM completion resets the meter | Calendar intervals, checklists, WhatsApp/SMS reminders |
+| Work orders | Create, assign, start, complete; priority, labour, notes; safety review required | Photos, approvals, offline mode |
+| Spare parts | Min/max, low-stock alerts, issue to a work order, reorder quantity | Purchase requests to vendors, Tally export |
+| Vendors | Contacts, lead time, on-time %, AMC/rate contract | SLA from real transactions |
+| Reports | MTBF, MTTR, downtime cost and maintenance spend in INR, CSV export | Monthly PDF for customer audits |
+| Multi-unit | Three demo shops (Bhosari, Chakan, Talegaon) | Login, roles, tenant isolation, database |
+| IoT / AI | Simulated signals only | Sensor import (Plant plan), anomaly alerts |
 
-## Solution layout
+## Repository layout
 
 ```text
 FactoryMitra/
 ├── FactoryMitra.sln
 ├── backend/
-│   ├── FactoryMitra.Core/       # Entities, maintenance rules, in-memory deterministic model
-│   ├── FactoryMitra.Api/        # Minimal ASP.NET API; no business rules in HTTP handlers
-│   └── FactoryMitra.Tests/      # Dependency-free executable C# unit tests
+│   ├── FactoryMitra.Core/       # Class library: entities, maintenance rules, mock data (no web dependency)
+│   └── FactoryMitra.Api/        # ASP.NET Core minimal API that hosts the core
+├── tests/
+│   ├── FactoryMitra.Core.Tests/ # xUnit: rules, state machine, KPIs, seed
+│   └── FactoryMitra.Api.Tests/  # xUnit + WebApplicationFactory: HTTP contract
 ├── apps/web/
-│   ├── app/                     # Next.js App Router pages, SEO, privacy and demo app
-│   ├── components/              # Responsive views, themed UI, interaction lab
-│   ├── lib/                     # Typed API client and mirrored metric check helpers
-│   ├── tests/                   # Dependency-free Node metric unit tests
-│   ├── public/manual.html       # Standalone HTML operating manual
-│   └── scripts/capture-screenshots.mjs # Real screenshots after install
+│   ├── app/                     # Pages, metadata, robots, sitemap, API routes (contact, analytics)
+│   ├── components/              # Header, workspace, effects lab, particle canvas, consent, forms
+│   ├── lib/                     # API client, site/contact config, validation, analytics, tenants
+│   ├── tests/                   # node:test unit tests
+│   ├── public/                  # manual.html (ASD-STE100), favicon set, OG image, manifest
+│   └── scripts/screenshots.mjs  # Playwright smoke test + README screenshots
 ├── docs/
-│   ├── RESEARCH.md              # Source-grounded CMMS research and KPI limits
-│   ├── TRACEABILITY.md          # Requirements, evidence and limitations
-│   ├── decisions/               # Six architecture and product decision records
-│   └── images/                  # Clearly labelled UI previews
-├── scripts/verify.sh
-├── scripts/simulation.sh
-├── Dockerfile.web
-├── Dockerfile.api
-└── docker-compose.yml
+│   ├── RESEARCH.md              # CMMS research and Pune MSME market
+│   ├── TRACEABILITY.md          # Every requirement → implementation → check
+│   ├── VERIFICATION.md          # What was run, with results
+│   ├── decisions/               # ADR 001–008
+│   └── images/                  # README screenshots
+├── scripts/verify.sh, scripts/simulation.sh
+└── Dockerfile.api, Dockerfile.web, docker-compose.yml, .env.example
 ```
 
-## API contract
+## API
 
-All endpoints use JSON. This is a demo protocol. The optional header `X-Demo-Tenant: americas|emea|apac` selects a synthetic data store. **The header is NOT authentication** and must not be used for access control in a SaaS service.
+The browser calls `/backend/*`; Next.js forwards it to the private API container. The header `X-Demo-Tenant: bhosari|chakan|talegaon` selects a demo shop. It is a demo selector, **not** authentication.
 
-| Method | Endpoint | Purpose |
+| Method | Path | Purpose |
 |---|---|---|
-| GET | `/backend/health` | API liveness and mode |
-| GET | `/backend/api/snapshot` | Current demo assets, orders, inventory, vendors, events, notifications, KPIs |
-| POST | `/backend/api/simulate/tick` | Advance synthetic meter and signal values |
-| POST | `/backend/api/simulate/reset` | Restore initial synthetic region state |
-| POST | `/backend/api/orders` | Create new work order |
-| POST | `/backend/api/orders/{id}` | Assign/start/complete by action |
-| POST | `/backend/api/parts/{id}/consume` | Issue positive stock quantity to active order |
+| GET | `/backend/health` | Liveness |
+| GET | `/backend/api/snapshot` | Assets, orders, parts, vendors, history, alerts, KPIs |
+| POST | `/backend/api/simulate/tick` | Advance the simulated clock 15 minutes |
+| POST | `/backend/api/simulate/reset` | Restore the shop's seed data |
+| POST | `/backend/api/orders` | Create a work order |
+| POST | `/backend/api/orders/{id}` | `assign`, `start` or `complete` |
+| POST | `/backend/api/parts/{id}/consume` | Issue stock to an active work order |
+| POST | `/api/contact` | Save a demo request (validated) |
+| POST / GET | `/api/analytics` | Record a page view after consent / read totals with token |
 
-Example create request:
+## Documentation
 
-```bash
-curl -fsS -X POST http://localhost:3000/backend/api/orders \
- -H 'Content-Type: application/json' -H 'X-Demo-Tenant: emea' \
- -d '{"assetId":"CNC-101","title":"Inspect lubrication","type":"Preventive","priority":"Medium","assignee":"Demo Tech"}'
-```
+- User manual (ASD-STE100): `/manual.html` and `/docs` in the running app
+- Research: [docs/RESEARCH.md](docs/RESEARCH.md)
+- Decisions: [docs/decisions](docs/decisions) — architecture, SaaS boundary, KPIs, safety, design and effects, privacy and Docker, Pune market and pricing, testing
+- Requirement map: [docs/TRACEABILITY.md](docs/TRACEABILITY.md)
+- Verification record: [docs/VERIFICATION.md](docs/VERIFICATION.md)
 
-The application explicitly rejects invalid status transitions, nonexistent assets, insufficient part stock, and negative/oversized labor values. A safety-review boolean is required before a mock work order can close. That boolean is never an industrial safety permit.
+## Before the first paying customer
 
-## Test and verification
+1. Set the registered business address, email and phone in `.env`.
+2. Have a lawyer review `/privacy` and `/terms`.
+3. Add login with roles, a PostgreSQL database and per-tenant isolation (ADR 002).
+4. Confirm the prices in `apps/web/app/features/page.tsx`.
 
-```bash
-# Core and API compile; 22 executable rule/workflow checks
-dotnet restore FactoryMitra.sln
-dotnet build FactoryMitra.sln -c Release
-dotnet run --project backend/FactoryMitra.Tests -c Release
+## Licence
 
-# JavaScript rule tests, TypeScript checking and production build
-cd apps/web
-npm install
-npm test
-npm run lint
-npm run build
-
-# Optional screenshot capture (from apps/web)
-npm install --no-save playwright
-npx playwright install chromium
-node scripts/capture-screenshots.mjs
-```
-
-**Verification on the authoring container (16 Dec 2026):** Four Node metric tests passed. TypeScript/TSX sources were parsed with a TypeScript compiler API without syntax errors. The HTML manual and PNG preview assets were generated. **Build/runtime verification remains incomplete:** the container does not have .NET or Docker, npm package downloads return HTTP 403, and Chromium browser downloads return HTTP 403. Therefore the Next.js production build, .NET compilation, C# executable tests, actual UI interaction, and Docker deployment have **not** been executed here. Run `scripts/verify.sh` and the browser capture on a host with package access before a pilot.
-
-## Metrics and caution
-
-- PM due: `runHours - lastPmHours >= pmEveryHours`.
-- Stock reorder: when on-hand is at/below min, suggest `max - onHand`.
-- **Demo MTBF** = total displayed asset lifetime hours / number of corrective work orders. This synthetic cohort does **not** use a harmonized observation window and cannot benchmark production reliability.
-- **Demo MTTR** = total recorded labor hours for completed corrective orders / number of those orders. This is not wall-clock outage duration.
-- Estimated downtime cost = event downtime hours × synthetic asset cost rate. It is not measured revenue loss.
-- Zero denominators produce `N/A`, not fabricated zero KPI values.
-
-More detail, industrial safety boundaries, external sources and roadmap are in `docs/RESEARCH.md` and `docs/decisions/`.
-
-## Documentation and publication checklist
-
-- Online quick guide: `/docs`
-- Printable technical manual: `/manual.html` or `apps/web/public/manual.html` (STE-style prose, **not certified ASD-STE100**)
-- Custom 404, metadata on all routed pages, generated `robots.txt`/`sitemap.xml`, favicon and compressed OpenGraph image
-- Responsive breakpoints, touch-aware CTA, skeletons, validation/error feedback, cookie choice and day/night mode
-- Contact validation and thank-you demo; **no message is actually delivered**
-- Privacy and terms pages are placeholder prototype notices
-- Analytics POST endpoint accepts a path after local opt-in and discards it; **no persisted analytics dashboard**
-- **A verified real business contact address was not provided. No fake address is inserted.** Add a legal company name, commercial email, address and lawful terms before public sales.
-
-## Sales and engineering roadmap
-
-1. Validate the factory owner/operator personas, existing EAM/ERP ecosystem, procurement constraints, CMMS data ownership and deployment acceptance criteria.
-2. Add production tenant identities, scoped RBAC, site hierarchy, durable transactional storage, audit logs, secrets, encryption, monitoring, backups and restore tests.
-3. Add controlled maintenance workflows, technician qualifications, machine/permit document links, spare reservations, purchase request approvals, calendar PM and site-specific time zones/currency handling.
-4. Pilot opt-in maintenance data connectors (e.g. EAM/ERP and read-only condition feeds) under site IT/OT architecture review. Do not write to machine controls.
-5. Calibrate reliability definitions per asset cohort and observation window. Add predictive analysis only after measured model validation and human approval.
-6. Complete SaaS legal/security/privacy work, payment terms, accessibility review, localization, training content, service-level support and commercial launch readiness.
-
-## Research sources
-
-The review includes [IBM's CMMS overview](https://www.ibm.com/think/topics/what-is-a-cmms), [Click Maint MTBF](https://www.clickmaint.com/blog/mtbf), [Click Maint MTTR](https://www.clickmaint.com/blog/mttr), [Industry 4.0](https://www.clickmaint.com/blog/industry-4-0), [AI in CMMS](https://www.clickmaint.com/blog/ai-powered-cmms), [ASD-STE100](https://www.asd-ste100.org/), and [ISO 55000:2024](https://www.iso.org/standard/83053.html). Read `docs/RESEARCH.md` for mapped findings, caveats and expanded references.
-
-License: No open-source license or trademark rights are granted by this demonstration. Define a commercial licensing policy before redistribution.
+MIT — see [LICENSE](LICENSE).

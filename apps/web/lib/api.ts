@@ -2,7 +2,7 @@ import type { Snapshot } from './types';
 export const API = process.env.NEXT_PUBLIC_API_BASE || '/backend';
 export async function request<T>(
   path: string,
-  tenant = 'americas',
+  tenant = 'bhosari',
   method = 'GET',
   payload?: unknown,
 ): Promise<T> {

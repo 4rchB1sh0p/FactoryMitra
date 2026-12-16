@@ -2,9 +2,11 @@
 import Link from 'next/link';
 import { ArrowUpRight, Factory, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import ThemeToggle from './ThemeToggle';
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const onApp = usePathname() === '/app';
   return (
     <>
       <header className="site-header">
@@ -13,9 +15,11 @@ export default function SiteHeader() {
             <span className="brand-mark">
               <Factory size={21} />
             </span>
-            <span>
-              Factory<span className="brand-accent">Mitra</span>
-              <small>INDUSTRIAL INTELLIGENCE</small>
+            <span className="brand-name">
+              <span>
+                Factory<span className="brand-accent">Mitra</span>
+              </span>
+              <small>MAINTENANCE FOR MSMEs</small>
             </span>
           </Link>
           <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
@@ -47,8 +51,8 @@ export default function SiteHeader() {
           </div>
         </div>
       </header>
-      <Link href="/app" className="mobile-sticky-cta">
-        Open live demo workspace <ArrowUpRight size={18} />
+      <Link href={onApp ? '/contact' : '/app'} className="mobile-sticky-cta">
+        {onApp ? 'Book a free 30-day pilot' : 'Open live demo workspace'} <ArrowUpRight size={18} />
       </Link>
     </>
   );

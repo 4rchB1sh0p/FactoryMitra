@@ -1,16 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+
+type Theme = 'day' | 'night';
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('day');
-  useEffect(() => {
-    const saved = localStorage.getItem('factorymitra-theme');
-    const next = saved === 'night' ? 'night' : 'day';
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-  }, []);
+  const [theme, setTheme] = useState<Theme>('day');
+  // The inline script in layout.tsx has already applied the saved or system theme.
+  useEffect(() => setTheme(document.documentElement.dataset.theme === 'night' ? 'night' : 'day'), []);
   function toggle() {
-    const next = theme === 'day' ? 'night' : 'day';
+    const next: Theme = theme === 'day' ? 'night' : 'day';
     setTheme(next);
     document.documentElement.dataset.theme = next;
     localStorage.setItem('factorymitra-theme', next);
@@ -21,7 +20,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       type="button"
       aria-label={theme === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
-      title="Toggle color mode"
+      title={theme === 'day' ? 'Night mode' : 'Day mode'}
     >
       {theme === 'day' ? <Moon size={19} /> : <Sun size={19} />}
     </button>

@@ -6,12 +6,8 @@ builder.Services.AddSingleton<MockFactory>();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 var app = builder.Build();
 app.MapGet("/health", () => Results.Ok(new { status = "ok", mode = "mock" }));
-// Allow only the three seeded demonstration scopes. Header is a demo selector, NOT authentication.
-static string Tenant(HttpContext c)
-{
-    var requested = c.Request.Headers["X-Demo-Tenant"].ToString().ToLowerInvariant();
-    return requested is "emea" or "apac" ? requested : "americas";
-}
+// Selects one of the seeded demo shops. The header is a demo selector, NOT authentication.
+static string Tenant(HttpContext c) => MockFactory.ResolveTenant(c.Request.Headers["X-Demo-Tenant"].ToString());
 app.MapGet("/api/snapshot", (HttpContext c, MockFactory f) => f.Read(Tenant(c)));
 app.MapPost("/api/simulate/tick", (HttpContext c, MockFactory f) => f.Tick(Tenant(c)));
 app.MapPost("/api/simulate/reset", (HttpContext c, MockFactory f) => f.Reset(Tenant(c)));

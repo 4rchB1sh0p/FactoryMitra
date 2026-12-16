@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import './docs.css';
 export const metadata: Metadata = {
-  title: 'Technical documentation',
+  title: 'User manual (ASD-STE100)',
   description:
-    'FactoryMitra controlled-English quick guide, demonstration procedures, KPI rules, safety notes and architecture.',
+    'FactoryMitra user manual in ASD-STE100 Simplified Technical English: work orders, preventive maintenance, spare parts, MTBF/MTTR rules and safety notes.',
+  alternates: { canonical: '/docs' },
 };
 const tasks = [
   {
     title: 'Start the demonstration',
     steps: [
       'Open the workspace.',
-      'Select a demo region.',
+      'Select a demo shop (MIDC Bhosari, Chakan or Talegaon).',
       'Read the asset status and the work-order queue.',
       'Select Reset to restore the initial data.',
     ],

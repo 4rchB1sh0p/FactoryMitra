@@ -30,7 +30,7 @@
   color: #f2f5e3;
   border-radius: 8px;
   font-size: 14px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   font-weight: 700;
 }
 .work-sidebar-head strong {
@@ -177,7 +177,7 @@
 }
 .work-topbar {
   height: 70px;
-  border-bottom: 1px solid #e0e4db;
+  border-bottom: 1px solid var(--line);
   background: #fff;
   display: flex;
   justify-content: space-between;
@@ -203,7 +203,7 @@
   height: 34px;
   width: 34px;
   color: #536b58;
-  border-color: #e1e8dd;
+  border-color: var(--line);
 }
 .mock-pill {
   font-size: 9px;
@@ -356,7 +356,7 @@
 .kpi-card > strong {
   font-size: clamp(23px, 2.3vw, 34px);
   letter-spacing: -0.06em;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   display: block;
   margin: 9px 0 13px;
   white-space: nowrap;
@@ -400,16 +400,16 @@
   justify-content: space-between;
   gap: 12px;
   align-items: start;
-  border-bottom: 1px solid #edf0e9;
+  border-bottom: 1px solid var(--line);
 }
 .panel-title h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   font-size: 17px;
   letter-spacing: -0.04em;
   margin: 0 0 5px;
 }
 .panel-title h2 .title-muted {
-  font-family: 'DM Sans';
+  font-family: var(--font-body);
   font-size: 11px;
   letter-spacing: normal;
   color: #9bac9e;
@@ -442,7 +442,7 @@
   align-items: center;
   gap: 13px;
   padding: 12px 22px;
-  border-bottom: 1px solid #eff1ea;
+  border-bottom: 1px solid var(--line);
 }
 .machine-row:last-child {
   border: 0;
@@ -523,7 +523,7 @@
 .machine-vibration {
   min-width: 56px;
   text-align: right;
-  border-left: 1px solid #e9eee6;
+  border-left: 1px solid var(--line);
   padding-left: 13px;
 }
 .machine-vibration strong {
@@ -541,7 +541,7 @@
   display: flex;
   gap: 12px;
   padding: 14px 4px;
-  border-bottom: 1px solid #edf0e9;
+  border-bottom: 1px solid var(--line);
 }
 .alert-item:last-child {
   border: 0;
@@ -588,7 +588,7 @@
 }
 .work-panel td {
   padding: 15px 18px;
-  border-top: 1px solid #eef1e9;
+  border-top: 1px solid var(--line);
   color: #566a5c;
   font-size: 11px;
 }
@@ -661,7 +661,7 @@
 }
 .asset-card {
   background: #fff;
-  border: 1px solid #e0e7dc;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 22px;
 }
@@ -687,7 +687,7 @@
   margin: 24px 0 7px;
 }
 .asset-card h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   font-size: 20px;
   margin-bottom: 4px;
 }
@@ -713,14 +713,14 @@
 .vendor-metrics strong {
   display: block;
   font-size: 17px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-display);
   margin-top: 5px;
 }
 .asset-card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #e8eee5;
+  border-top: 1px solid var(--line);
   padding-top: 16px;
   gap: 8px;
   font-size: 10px;
@@ -808,7 +808,7 @@
 .vendor-contact {
   font-size: 11px;
   color: #758d7a;
-  border-top: 1px solid #e7eee5;
+  border-top: 1px solid var(--line);
   padding-top: 15px;
   display: block;
 }
@@ -934,7 +934,7 @@
   gap: 15px;
   align-items: start;
   padding: 25px 27px;
-  border-bottom: 1px solid #e0e8dc;
+  border-bottom: 1px solid var(--line);
 }
 .modal-head h2 {
   font-size: 24px;
