@@ -1,3 +1,63 @@
-import type {Metadata} from 'next';
-export const metadata:Metadata={title:'Terms of use (demo)',description:'FactoryMitra demonstration terms, exclusions and limitations.'};
-export default function Terms(){return <section className="container simple-page"><div className="eyebrow">DEMO TERMS / LAST UPDATED 16 DEC 2026</div><h1>Terms of use<span style={{color:'var(--orange)'}}>.</span></h1><article><p><strong>Prototype use only.</strong> FactoryMitra is an independent software demonstration. It is not endorsed by Cummins or any machine manufacturer. All displayed plant regions, machine signals, personnel and suppliers are fictional examples.</p><h2>1. Not for production</h2><p>The prototype does not connect to an industrial control system. Do not use the demo to authorize maintenance, implement lockout/tagout (LOTO), control equipment or support safety decisions.</p><h2>2. No service commitment</h2><p>The demo has no availability guarantee, customer support agreement, service-level commitment or warranty. Data is transient and may reset at any time.</p><h2>3. Estimates</h2><p>Displayed reliability and cost figures are calculated from synthetic records. They are not operational, financial, regulatory or predictive results.</p><h2>4. Commercial terms</h2><p>Before sales launch, the owner must publish the legal provider name, registered and service address, governing terms, pricing, liability provisions, payment and cancellation terms and a signed data-processing agreement where required.</p></article></section>}
+import type { Metadata } from 'next';
+import { site } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'Terms of service',
+  description:
+    'Terms for using the FactoryMitra website, free pilot and paid CMMS subscription for MSME machine shops.',
+  alternates: { canonical: '/terms' },
+};
+
+export default function Terms() {
+  return (
+    <section className="container simple-page legal">
+      <div className="eyebrow">LAST UPDATED 16 DEC 2026</div>
+      <h1>
+        Terms of service<span style={{ color: 'var(--orange)' }}>.</span>
+      </h1>
+      <article>
+        <p className="legal-note">
+          Template terms for the FactoryMitra pilot. Have them reviewed by a qualified lawyer before you sign paid
+          customers.
+        </p>
+        <h2>1. The service</h2>
+        <p>
+          {site.contact.company} provides FactoryMitra as software-as-a-service. A subscription gives your users
+          access to asset, work-order, preventive-maintenance, inventory, vendor and reporting functions.
+        </p>
+        <h2>2. Free pilot</h2>
+        <p>
+          The pilot lasts 30 days. No payment is necessary. At the end of the pilot, you can start a paid plan or
+          ask us to delete your data.
+        </p>
+        <h2>3. Fees and billing</h2>
+        <p>
+          Plans are billed monthly or yearly in Indian rupees. Prices on the website exclude GST. You can cancel at
+          the end of any billing period.
+        </p>
+        <h2>4. Your data</h2>
+        <p>
+          Your maintenance records belong to you. You can export them at any time in CSV format. We process them
+          only to deliver the service, as described in the privacy policy.
+        </p>
+        <h2>5. Safety</h2>
+        <p>
+          FactoryMitra records and plans maintenance work. It does not control machines. It does not replace your
+          lockout/tagout (LOTO) procedure, your permit-to-work system or the judgement of qualified personnel.
+        </p>
+        <h2>6. Demo workspace</h2>
+        <p>
+          The public demo uses simulated data. Its figures are examples, not measurements or forecasts. It has no
+          availability commitment and it can reset at any time.
+        </p>
+        <h2>7. Liability</h2>
+        <p>
+          Our total liability in any 12-month period is limited to the fees you paid in that period. We are not
+          liable for lost production or indirect loss.
+        </p>
+        <h2>8. Law and jurisdiction</h2>
+        <p>These terms are governed by the laws of India. Courts in Pune, Maharashtra have jurisdiction.</p>
+      </article>
+    </section>
+  );
+}

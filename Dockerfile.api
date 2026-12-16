@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /repo
 COPY backend/FactoryMitra.Core/FactoryMitra.Core.csproj backend/FactoryMitra.Core/
@@ -6,10 +7,17 @@ RUN dotnet restore backend/FactoryMitra.Api/FactoryMitra.Api.csproj
 COPY backend/ ./backend/
 RUN dotnet publish backend/FactoryMitra.Api/FactoryMitra.Api.csproj -c Release -o /out --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+# Optional: docker build -f Dockerfile.api --target test .
+FROM build AS test
+COPY tests/ ./tests/
+RUN dotnet test tests/FactoryMitra.Core.Tests && dotnet test tests/FactoryMitra.Api.Tests
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
-ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_URLS=http://+:8080 DOTNET_CLI_TELEMETRY_OPTOUT=1
 COPY --from=build /out/ ./
 USER $APP_UID
 EXPOSE 8080
+HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+  CMD bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /health HTTP/1.0\r\n\r\n" >&3 && grep -q "\"ok\"" <&3'
 ENTRYPOINT ["dotnet", "FactoryMitra.Api.dll"]

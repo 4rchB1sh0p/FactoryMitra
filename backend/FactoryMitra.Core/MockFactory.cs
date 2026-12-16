@@ -4,7 +4,26 @@ public sealed class MockFactory
 {
     private readonly object _sync = new();
     private readonly Dictionary<string, PlantData> _tenants = new(StringComparer.OrdinalIgnoreCase);
-    private readonly DateTimeOffset _baseTime = new(2026, 12, 16, 8, 0, 0, TimeSpan.Zero);
+    // Demo clock: 16 Dec 2026, 08:00 IST (first shift).
+    private readonly DateTimeOffset _baseTime = new(2026, 12, 16, 8, 0, 0, TimeSpan.FromMinutes(330));
+
+    /// <summary>Default technician labour rate in INR per hour.</summary>
+    public const decimal LaborRate = 450m;
+
+    /// <summary>Demo shops. Unknown keys fall back to <see cref="DefaultTenant"/>.</summary>
+    public static readonly IReadOnlyDictionary<string, string> Tenants = new Dictionary<string, string>
+    {
+        ["bhosari"] = "MIDC Bhosari · Precision turning & VMC shop",
+        ["chakan"] = "MIDC Chakan · Auto-component machining",
+        ["talegaon"] = "MIDC Talegaon · Fabrication & machining",
+    };
+    public const string DefaultTenant = "bhosari";
+
+    public static string ResolveTenant(string? requested)
+    {
+        var key = (requested ?? "").Trim().ToLowerInvariant();
+        return Tenants.ContainsKey(key) ? key : DefaultTenant;
+    }
 
     private sealed class PlantData
     {
@@ -19,41 +38,44 @@ public sealed class MockFactory
 
     private PlantData Get(string tenant)
     {
+        tenant = ResolveTenant(tenant);
         if (!_tenants.TryGetValue(tenant, out var data)) _tenants[tenant] = data = Seed(tenant);
         return data;
     }
 
+    // All money values are INR. Machine models are typical of Pune MSME job shops; the data is fictional.
     private PlantData Seed(string tenant)
     {
-        var plant = tenant switch { "emea" => "EMEA · Demo cell", "apac" => "APAC · Demo cell", _ => "Americas · Demo cell" };
+        var plant = Tenants[ResolveTenant(tenant)];
+        var r = LaborRate;
         var t = new PlantData();
         t.Assets = [
-            new("CNC-101","Haas VF-4","CNC machining",plant,"Cell A",AssetState.Running,4210,500,3800,1800m,2.4,47),
-            new("CNC-102","Mazak Integrex","Mill-turn",plant,"Cell A",AssetState.Warning,3075,250,2800,2400m,5.9,69),
-            new("CNC-103","DMG Mori NHX","Horizontal mill",plant,"Cell B",AssetState.Down,6130,500,5500,3200m,8.1,79),
-            new("CNC-104","Okuma LB3000","CNC turning",plant,"Cell B",AssetState.Running,2880,500,2500,1600m,1.9,42),
-            new("ROB-205","FANUC M-20iA","Robotic handling",plant,"Cell C",AssetState.Running,7100,1000,6400,1250m,2.2,39),
-            new("AIR-301","Atlas Copco GA","Compressed air",plant,"Utilities",AssetState.PlannedStop,9380,500,8900,900m,2.8,55)
+            new("CNC-101","Ace Micromatic VMC (LV 45)","Vertical machining centre",plant,"Cell A",AssetState.Running,4210,500,3800,6000m,2.4,47),
+            new("CNC-102","Jyoti DX 200 turning centre","CNC turning",plant,"Cell A",AssetState.Warning,3075,250,2800,8000m,5.9,69),
+            new("CNC-103","BFW HMC (Gaurav 500)","Horizontal machining centre",plant,"Cell B",AssetState.Down,6130,500,5500,12000m,8.1,79),
+            new("CNC-104","LMW Smarturn lathe","CNC turning",plant,"Cell B",AssetState.Running,2880,500,2500,5000m,1.9,42),
+            new("ROB-205","Robotic loading cell","Robotic handling",plant,"Cell C",AssetState.Running,7100,1000,6400,4500m,2.2,39),
+            new("AIR-301","Elgi screw compressor (22 kW)","Compressed air",plant,"Utilities",AssetState.PlannedStop,9380,500,8900,3000m,2.8,55)
         ];
-        t.Vendors = [new("V-01","Northline Industrial Supply",3,96.4,"service@example.invalid","Sample framework agreement"),
-            new("V-02","Precision Motion Parts",7,91.2,"orders@example.invalid","Sample support SLA")];
-        t.Parts = [new("SP-011","Spindle bearing set",2,3,12,840m,"V-02"),
-            new("SP-012","Coolant filter cartridge",18,8,30,52m,"V-01"),
-            new("SP-013","Servo drive fuse",4,5,20,68m,"V-02"),
-            new("SP-014","Hydraulic seal kit",14,6,24,112m,"V-01")];
+        t.Vendors = [new("V-01","Deccan Industrial Supplies, Bhosari",3,96.4,"sales@deccan-supplies.example.invalid","Annual rate contract"),
+            new("V-02","Sahyadri Motion Parts, Chakan",7,91.2,"service@sahyadri-motion.example.invalid","AMC with 48 h response")];
+        t.Parts = [new("SP-011","Spindle bearing set",2,3,12,18500m,"V-02"),
+            new("SP-012","Coolant filter cartridge",18,8,30,950m,"V-01"),
+            new("SP-013","Servo drive fuse",4,5,20,1200m,"V-02"),
+            new("SP-014","Hydraulic seal kit",14,6,24,2400m,"V-01")];
         t.Orders = [
-            new("WO-101","CNC-103","Investigate spindle vibration","Corrective",Priority.Critical,OrderState.InProgress,"A. Patel",_baseTime.AddHours(-5),_baseTime.AddHours(-4),null,0,65m,0,"Inspect and isolate the equipment.",false),
-            new("WO-102","CNC-102","Check axis backlash","Inspection",Priority.High,OrderState.Assigned,"L. Chen",_baseTime.AddHours(-3),null,null,0,65m,0,"Record the measurement.",false),
-            new("WO-103","CNC-101","Lubrication and coolant check","Preventive",Priority.Medium,OrderState.Open,"",_baseTime.AddHours(-2),null,null,0,65m,0,"PM task generated by mock rule.",false),
-            new("WO-104","AIR-301","Service air filter","Preventive",Priority.Medium,OrderState.Assigned,"M. Bauer",_baseTime.AddHours(-7),null,null,0,65m,0,"Verify isolation.",false),
-            new("WO-105","CNC-104","Replace worn chuck jaws","Corrective",Priority.Low,OrderState.Completed,"S. Rao",_baseTime.AddDays(-3),_baseTime.AddDays(-3).AddHours(1),_baseTime.AddDays(-3).AddHours(3),120,65m,125m,"Completed under controlled stop.",true),
-            new("WO-106","CNC-102","Coolant pump repair","Corrective",Priority.High,OrderState.Completed,"L. Chen",_baseTime.AddDays(-8),_baseTime.AddDays(-8).AddHours(2),_baseTime.AddDays(-8).AddHours(5),180,65m,90m,"Pump restored.",true),
-            new("WO-107","CNC-103","Emergency spindle inspection","Corrective",Priority.Critical,OrderState.Completed,"A. Patel",_baseTime.AddDays(-15),_baseTime.AddDays(-15).AddHours(1),_baseTime.AddDays(-15).AddHours(5),240,65m,0,"Historical sample event.",true)
+            new("WO-101","CNC-103","Investigate spindle vibration","Corrective",Priority.Critical,OrderState.InProgress,"A. Patil",_baseTime.AddHours(-5),_baseTime.AddHours(-4),null,0,r,0,"Inspect and isolate the equipment.",false),
+            new("WO-102","CNC-102","Check X-axis backlash","Inspection",Priority.High,OrderState.Assigned,"S. Kulkarni",_baseTime.AddHours(-3),null,null,0,r,0,"Record the dial-gauge reading.",false),
+            new("WO-103","CNC-101","Lubrication and coolant check","Preventive",Priority.Medium,OrderState.Open,"",_baseTime.AddHours(-2),null,null,0,r,0,"PM task generated by run-hour rule.",false),
+            new("WO-104","AIR-301","Service compressor air filter","Preventive",Priority.Medium,OrderState.Assigned,"R. Jadhav",_baseTime.AddHours(-7),null,null,0,r,0,"Verify isolation.",false),
+            new("WO-105","CNC-104","Replace worn chuck jaws","Corrective",Priority.Low,OrderState.Completed,"M. Shaikh",_baseTime.AddDays(-3),_baseTime.AddDays(-3).AddHours(1),_baseTime.AddDays(-3).AddHours(3),120,r,3200m,"Completed under controlled stop.",true),
+            new("WO-106","CNC-102","Coolant pump repair","Corrective",Priority.High,OrderState.Completed,"S. Kulkarni",_baseTime.AddDays(-8),_baseTime.AddDays(-8).AddHours(2),_baseTime.AddDays(-8).AddHours(5),180,r,2800m,"Pump restored.",true),
+            new("WO-107","CNC-103","Emergency spindle inspection","Corrective",Priority.Critical,OrderState.Completed,"A. Patil",_baseTime.AddDays(-15),_baseTime.AddDays(-15).AddHours(1),_baseTime.AddDays(-15).AddHours(5),240,r,0,"Historical sample event.",true)
         ];
         t.History = [
-            new("EV-1","CNC-104","WO-105","Chuck replacement",_baseTime.AddDays(-3),120,255m),
-            new("EV-2","CNC-102","WO-106","Pump repair",_baseTime.AddDays(-8),180,285m),
-            new("EV-3","CNC-103","WO-107","Spindle inspection",_baseTime.AddDays(-15),240,260m)
+            new("EV-1","CNC-104","WO-105","Chuck replacement",_baseTime.AddDays(-3),120,4100m),
+            new("EV-2","CNC-102","WO-106","Pump repair",_baseTime.AddDays(-8),180,4150m),
+            new("EV-3","CNC-103","WO-107","Spindle inspection",_baseTime.AddDays(-15),240,1800m)
         ];
         return t;
     }
@@ -71,7 +93,7 @@ public sealed class MockFactory
                 notes.Add(new($"ST-{p.Id}","critical",$"{p.Name}: reorder {MaintenanceRules.SuggestedReorder(p)} units.",""));
             foreach (var a in t.Assets.Where(a => a.State == AssetState.Down))
                 notes.Add(new($"DN-{a.Id}","critical",$"{a.Id} is down. Review the open work order.",a.Id));
-            return new(tenant,t.Assets[0].Plant,"SIMULATED · NOT LIVE",_baseTime.AddMinutes(t.Tick * 15),
+            return new(ResolveTenant(tenant),t.Assets[0].Plant,"SIMULATED · NOT LIVE",_baseTime.AddMinutes(t.Tick * 15),
                 [..t.Assets],[..t.Orders],[..t.Parts],[..t.Vendors],[..t.History],notes,k);
         }
     }
@@ -105,7 +127,7 @@ public sealed class MockFactory
             var id = $"WO-{t.NextOrder++}";
             t.Orders.Insert(0,new(id,input.AssetId,input.Title.Trim(),input.Type,input.Priority,
                 string.IsNullOrWhiteSpace(input.Assignee) ? OrderState.Open : OrderState.Assigned,
-                input.Assignee?.Trim() ?? "",_baseTime.AddMinutes(t.Tick*15),null,null,0,65m,0,"",false));
+                input.Assignee?.Trim() ?? "",_baseTime.AddMinutes(t.Tick*15),null,null,0,LaborRate,0,"",false));
             return new(true,$"Created {id}.");
         }
     }
@@ -169,6 +191,6 @@ public sealed class MockFactory
 
     public Snapshot Reset(string tenant)
     {
-        lock (_sync) { _tenants[tenant] = Seed(tenant); return Read(tenant); }
+        lock (_sync) { _tenants[ResolveTenant(tenant)] = Seed(tenant); return Read(tenant); }
     }
 }
