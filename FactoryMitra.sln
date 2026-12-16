@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FactoryMitra.Core", "backend\FactoryMitra.Core\FactoryMitra.Core.csproj", "{502C78E2-D268-4628-8718-A4536B067421}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FactoryMitra.Api", "backend\FactoryMitra.Api\FactoryMitra.Api.csproj", "{81927306-8F14-4509-B7B3-DC2B3E35ED7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FactoryMitra.Tests", "backend\FactoryMitra.Tests\FactoryMitra.Tests.csproj", "{3A7309CD-BD23-4954-BABE-FE1A69D4BDF0}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {502C78E2-D268-4628-8718-A4536B067421}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {502C78E2-D268-4628-8718-A4536B067421}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {502C78E2-D268-4628-8718-A4536B067421}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {502C78E2-D268-4628-8718-A4536B067421}.Release|Any CPU.Build.0 = Release|Any CPU
+  {81927306-8F14-4509-B7B3-DC2B3E35ED7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {81927306-8F14-4509-B7B3-DC2B3E35ED7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {81927306-8F14-4509-B7B3-DC2B3E35ED7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {81927306-8F14-4509-B7B3-DC2B3E35ED7C}.Release|Any CPU.Build.0 = Release|Any CPU
+  {3A7309CD-BD23-4954-BABE-FE1A69D4BDF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {3A7309CD-BD23-4954-BABE-FE1A69D4BDF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {3A7309CD-BD23-4954-BABE-FE1A69D4BDF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {3A7309CD-BD23-4954-BABE-FE1A69D4BDF0}.Release|Any CPU.Build.0 = Release|Any CPU
+ EndGlobalSection
+EndGlobal

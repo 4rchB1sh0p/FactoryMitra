@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /repo
+COPY backend/FactoryMitra.Core/FactoryMitra.Core.csproj backend/FactoryMitra.Core/
+COPY backend/FactoryMitra.Api/FactoryMitra.Api.csproj backend/FactoryMitra.Api/
+RUN dotnet restore backend/FactoryMitra.Api/FactoryMitra.Api.csproj
+COPY backend/ ./backend/
+RUN dotnet publish backend/FactoryMitra.Api/FactoryMitra.Api.csproj -c Release -o /out --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:8080
+COPY --from=build /out/ ./
+USER $APP_UID
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "FactoryMitra.Api.dll"]
