@@ -14,7 +14,7 @@ Each requirement from the brief, where it is implemented, and how it is checked.
 | Industrial design standards | HMI-style status (text + colour), nameplate labels, alarm-panel 404, ADR 005 | Screenshots |
 | ASD-STE100 HTML docs | `apps/web/public/manual.html` (13 sections + STE rule appendix), `/docs` page | Manual review |
 | Earthy colours, day/night mode | CSS tokens in `globals.css`; `ThemeToggle`; no-flash script in `layout.tsx` | `home-night.jpg`, `workspace-night.jpg` |
-| Decision `.md` files | `docs/decisions/001`–`008` | — |
+| Decision `.md` files | `docs/decisions/001`–`009` | — |
 | Dockerfile + Compose, Unix-ready | `Dockerfile.api`, `Dockerfile.web`, `docker-compose.yml`, `.env.example` | `docker compose up`, both containers healthy |
 | Unit tests and test projects | `tests/FactoryMitra.Core.Tests` (27), `tests/FactoryMitra.Api.Tests` (4), `apps/web/tests` (10) | `dotnet test`, `npm test` |
 | README with screenshots | `README.md`, `docs/images/*.jpg` (captured from the running Docker stack) | — |

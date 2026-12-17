@@ -31,7 +31,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { getSnapshot, request } from '@/lib/api';
+import { BACKEND_MODE, getSnapshot, request } from '@/lib/api';
 import { DEFAULT_TENANT, LABOR_RATE_INR, tenants } from '@/lib/tenants';
 import type { Snapshot, Asset, Order, Part } from '@/lib/types';
 type Tab = 'overview' | 'assets' | 'orders' | 'pm' | 'inventory' | 'vendors' | 'analytics' | 'history';
@@ -237,7 +237,11 @@ export default function Workspace() {
               <span>
                 <i /> DEMO MODE ONLINE
               </span>
-              <p>Data is simulated in memory. No live machine connection.</p>
+              <p>
+                {BACKEND_MODE === 'server'
+                  ? 'Data is simulated in memory. No live machine connection.'
+                  : 'Data is simulated in your browser. No live machine connection.'}
+              </p>
             </div>
             <div className="user-chip">
               <span>FM</span>
@@ -348,7 +352,10 @@ export default function Workspace() {
             {error && (
               <div className="app-error" role="alert">
                 <TriangleAlert size={17} />
-                <span>{error}. Start the .NET API container and try again.</span>
+                <span>
+                  {error.replace(/\.+$/, '')}.{' '}
+                  {BACKEND_MODE === 'server' ? 'Start the .NET API container and try again.' : 'Reload the page and try again.'}
+                </span>
                 <button onClick={refresh}>Retry</button>
               </div>
             )}
