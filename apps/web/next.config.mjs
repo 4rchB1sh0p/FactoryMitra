@@ -1,4 +1,3 @@
-/** @type {import('next').NextConfig} */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -6,16 +5,17 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+// API_INTERNAL_URL is set by docker compose at build time: the workspace then uses the .NET API.
+// Without it (for example on Vercel) there is no API to proxy to, so the demo runs in the browser.
+const apiUrl = process.env.API_INTERNAL_URL;
+
 const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   reactStrictMode: true,
-  // The browser calls /backend/*; Next.js proxies it to the private .NET API container.
-  // Rewrites are fixed at build time, so API_INTERNAL_URL must be set during `next build`.
+  env: { NEXT_PUBLIC_BACKEND: apiUrl ? 'server' : 'browser' },
   async rewrites() {
-    return [
-      { source: '/backend/:path*', destination: `${process.env.API_INTERNAL_URL || 'http://localhost:8080'}/:path*` },
-    ];
+    return apiUrl ? [{ source: '/backend/:path*', destination: `${apiUrl}/:path*` }] : [];
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

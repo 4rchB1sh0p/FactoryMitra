@@ -7,8 +7,9 @@ FactoryMitra is a maintenance management (CMMS) SaaS for MSME machine shops in t
 - **Web:** Next.js 15 (App Router, TypeScript), earthy day/night theme, ten interaction effects
 - **Backend:** separate .NET 8 core class library (`FactoryMitra.Core`) hosted by an ASP.NET Core minimal API
 - **Tests:** two xUnit test projects, Node unit tests, a Playwright smoke test and a scripted shift simulation
-- **Deploy:** Docker Compose on any Unix server
-- **Docs:** user manual in ASD-STE100 Simplified Technical English (`/manual.html`), research notes and eight decision records
+- **Deploy:** Docker Compose on any Unix server, or the web app alone on Vercel (demo runs in the browser)
+- **Live demo:** https://factory-mitra.vercel.app/
+- **Docs:** user manual in ASD-STE100 Simplified Technical English (`/manual.html`), research notes and nine decision records
 
 > The public demo workspace uses simulated machines, people, suppliers and sensor values. It does not connect to machines.
 
@@ -84,6 +85,10 @@ The last command resets the demo data. Enquiries from the contact form stay on t
 curl -H "Authorization: Bearer $ANALYTICS_TOKEN" http://localhost:3000/api/analytics
 ```
 
+## Deploy the demo on Vercel
+
+Import the repository in Vercel and set **Root Directory** to `apps/web`. No environment variables are needed. Without `API_INTERNAL_URL` the build has no `/backend` proxy, and the workspace runs the same rules (`lib/demo-engine.mjs`, a port of `FactoryMitra.Core`) in the visitor's browser, with the demo state kept in `localStorage`. See [ADR 009](docs/decisions/009-serverless-demo-mode.md). Contact enquiries are not kept on Vercel; use the Docker deployment or add email forwarding for real leads.
+
 ## Run without Docker
 
 Requirements: .NET 8 SDK, Node 22+.
@@ -153,7 +158,7 @@ FactoryMitra/
 ├── apps/web/
 │   ├── app/                     # Pages, metadata, robots, sitemap, API routes (contact, analytics)
 │   ├── components/              # Header, workspace, effects lab, particle canvas, consent, forms
-│   ├── lib/                     # API client, site/contact config, validation, analytics, tenants
+│   ├── lib/                     # API client, browser demo engine, site/contact config, validation, analytics, tenants
 │   ├── tests/                   # node:test unit tests
 │   ├── public/                  # manual.html (ASD-STE100), favicon set, OG image, manifest
 │   └── scripts/screenshots.mjs  # Playwright smoke test + README screenshots
@@ -161,7 +166,7 @@ FactoryMitra/
 │   ├── RESEARCH.md              # CMMS research and Pune MSME market
 │   ├── TRACEABILITY.md          # Every requirement → implementation → check
 │   ├── VERIFICATION.md          # What was run, with results
-│   ├── decisions/               # ADR 001–008
+│   ├── decisions/               # ADR 001–009
 │   └── images/                  # README screenshots
 ├── scripts/verify.sh, scripts/simulation.sh
 └── Dockerfile.api, Dockerfile.web, docker-compose.yml, .env.example
