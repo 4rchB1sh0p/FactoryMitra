@@ -28,7 +28,7 @@ Environment: Linux container, .NET SDK 8.0.428, Node 22.23, Docker Engine 29.9 w
 - Fonts were named in CSS but never loaded; some headings rendered in a serif. Now self-hosted (ADR 005).
 - Logo subtitle overlapped the word mark; double full stop in the workspace greeting; empty cell in the effects grid; night-mode borders hard-coded light.
 - `.gitignore` did not ignore nested `node_modules`, `bin` or `obj`; no `.dockerignore`, so local `node_modules` would enter the build context.
-- Vercel deployment showed a server error: the `/backend` rewrite pointed at `localhost:8080` with no API running (HTTP 500, `ECONNREFUSED`). Fixed with the browser demo mode (ADR 009).
+- Vercel deployment showed a server error: the `/backend` rewrite pointed at `localhost:8080` with no API running (HTTP 500, `ECONNREFUSED`). Fixed with the browser demo mode (ADR 009). The same banner printed a double full stop ("The server did not respond.."); fixed.
 - Old screenshot script wrote outside the repository (`../../../../docs/images`).
 
 ## Not verified

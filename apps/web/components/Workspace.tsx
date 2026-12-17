@@ -353,7 +353,7 @@ export default function Workspace() {
               <div className="app-error" role="alert">
                 <TriangleAlert size={17} />
                 <span>
-                  {error}.{' '}
+                  {error.replace(/\.+$/, '')}.{' '}
                   {BACKEND_MODE === 'server' ? 'Start the .NET API container and try again.' : 'Reload the page and try again.'}
                 </span>
                 <button onClick={refresh}>Retry</button>
